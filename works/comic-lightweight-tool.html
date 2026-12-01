@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#27634f">
+  <meta name="description" content="Comic Lightweight Toolの制作背景、本人とAIの担当、品質比較とWindows操作の改善事例、確認した範囲を紹介します。">
+  <title>画像軽量化ツールの制作・改善事例｜みそぎのポートフォリオ</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/designs.css">
+  <link rel="stylesheet" href="../assets/hybrid.css">
+  <link rel="stylesheet" href="../assets/case-study.css">
+</head>
+<body class="theme-notes theme-hybrid case-page" id="top">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <div class="hybrid-toolbar"><p>作品詳細</p><div><a href="../index.html#image">作品の概要へ戻る</a></div></div>
+  <div class="page-shell">
+    <header class="page-header"><a class="name-brand" href="../index.html"><span class="profile-mark" aria-hidden="true">m.</span><span>みそぎ<small>PORTFOLIO</small></span></a><p class="header-context">個人制作のケーススタディ</p></header>
+    <main id="main">
+      <section class="case-hero" aria-labelledby="case-title">
+        <p class="eyebrow">COMIC LIGHTWEIGHT TOOL</p>
+        <h1 id="case-title"><span class="phrase">画像の軽量化</span>と閲覧を、<br><span><span class="phrase">自分の使い方に</span><span class="phrase">合わせる。</span></span></h1>
+        <p class="case-lead">スマートフォンの容量不足をきっかけに、画像を軽量化して閲覧用のCBZにまとめるツールを制作しました。使いやすさを仕様にし、実際の環境で確認しながら改善しています。</p>
+        <div class="case-tags"><span>個人制作・継続利用</span><span>Windows / ローカルWeb UI</span><span>v3.0.0の記録を参照</span></div>
+        <dl class="project-facts"><div><dt>本人の担当</dt><dd>課題設定、仕様・UIの判断、重要項目の追加テスト・実機確認</dd></div><div><dt>AIによる支援</dt><dd>コード生成の大部分、技術的な分析・修正、自動検証の支援</dd></div><div><dt>主な技術</dt><dd>Python / Django / Pillow / CuPy・CUDA</dd></div></dl>
+      </section>
+
+      <div class="case-layout">
+        <aside class="reading-guide"><nav aria-label="詳細ページの目次"><p>この作品を知る</p><a href="#background">制作の背景</a><a href="#responsibility">本人とAIの担当</a><a href="#quality">品質比較の改善</a><a href="#windows">Windowsでの確認</a><a href="#validation">検証の範囲</a><a href="#next">今後の改善</a></nav></aside>
+        <div class="case-main">
+          <section class="case-section" id="background" aria-labelledby="background-title">
+            <p class="eyebrow">BACKGROUND</p><h2 id="background-title">容量の大きさと、閲覧のしやすさを考える。</h2>
+            <p>手元の画像がスマートフォンの容量を圧迫する不便から、画像のリサイズ・軽量化とCBZ化を採用しました。CBZは、複数の画像をまとめた閲覧用のファイルです。</p>
+            <p>フォルダを整理し直す手間を抑えるため、元の階層を保って出力する構成です。品質比較、表紙設定・プレビュー、差分処理も備えています。</p>
+            <figure class="purpose-diagram"><ol><li><span class="diagram-icon source-icon" aria-hidden="true"></span><strong>原本を指定</strong><p>元のフォルダ階層を保って扱う</p></li><li><span class="diagram-icon image-icon" aria-hidden="true"></span><strong>比較して軽量化</strong><p>画質と容量を見て設定を選ぶ</p></li><li><span class="diagram-icon book-icon" aria-hidden="true">CBZ</span><strong>閲覧用にまとめる</strong><p>表紙とページ順を確認して使う</p></li></ol><figcaption>処理と利用の流れを示す説明図です。実際のアプリ画面ではありません。</figcaption></figure>
+            <div class="takeaway"><h3>この作品で紹介すること</h3><p>利用場面から仕様を決めること、AIを活用して開発を進めること、自動検証と実機確認を組み合わせること。その具体例として、以下の2件を紹介します。</p></div>
+          </section>
+
+          <section class="case-section" id="responsibility" aria-labelledby="responsibility-title">
+            <p class="eyebrow">ROLE &amp; APPROACH</p><h2 id="responsibility-title">本人の判断と、AIによる開発支援。</h2>
+            <div class="role-comparison"><section><h3>本人が取り組んだこと</h3><ul><li>容量不足という課題の設定と、リサイズ・CBZ化の採用。</li><li>必要な機能や操作の選択、仕様・UIの判断。</li><li>テスト・デバッグ・レビュー、重要項目の追加確認。</li><li>WindowsやiPhoneでの操作と見え方の確認、継続利用。</li></ul></section><section><h3>AIを活用したこと</h3><ul><li>要求の整理と設計案の提示。</li><li>コード生成の大部分。</li><li>技術的な原因分析、コード修正、自動検証の支援。</li><li>改善点や開発で得た知見の整理。</li></ul></section></div>
+            <p class="record-note">以下の技術的な原因・修正内容は、AIを活用した開発の記録です。本人が選んだ要求仕様と、本人の操作確認は、それぞれ区別して紹介しています。</p>
+          </section>
+
+          <article class="case-section improvement" id="quality" aria-labelledby="quality-title">
+            <div class="case-label">改善事例：品質比較</div><h2 id="quality-title">比べたい範囲から、設定を選べるように。</h2>
+            <p class="improvement-lead">比較の準備にかかる処理と、比較対象を選ぶ操作を見直しました。</p>
+            <div class="before-after"><section><h3>従来の状態</h3><p>RC7の記録では、サンプル生成時に原則としてライブラリ全体の一覧を作成し、UIから選択範囲や原本枚数を指定できない部分がありました。</p></section><section><h3>改善した仕様</h3><p>範囲を選択し、必要最小限の軽量索引を承認後に作成して再利用。比較枚数と生成パターン数も管理する構成にしました。</p></section></div>
+            <h3 class="subheading">課題と判断</h3><p>比較したい画像が一部でも、準備処理の負荷が大きい点が課題でした。要求仕様には、次の選択が本人の回答を反映した内容として記録されています。</p>
+            <dl class="decision-list"><div><dt>比較する範囲</dt><dd>全体・作者・作品・タイトルから指定できる。</dd></div><div><dt>索引の作成</dt><dd>初回に事前確認を出し、承認後に必要最小限の索引を作る。</dd></div><div><dt>比較の上限</dt><dd>原本最大10枚、比較最大30パターンとする。</dd></div></dl>
+            <h3 class="subheading">開発での対応</h3><p>AIを活用して、範囲指定、軽量索引の再利用、生成予定数の表示、確認・キャンセル、中断再開などを設計・実装した記録があります。</p>
+            <h3 class="subheading">記録から確認できる結果</h3><p>RC21のHDD索引試験では、30万候補・1,000タイトルを対象に索引と中断再開を確認しています。使っているのは<strong>0バイトの合成ファイル</strong>で、画像のデコードや圧縮の試験ではありません。</p>
+            <div class="takeaway"><h3>この事例で伝えたいこと</h3><p>「品質を比べたい」という要望を、選択範囲・索引を作るタイミング・比較数の上限という仕様に具体化したことです。</p></div>
+            <details class="technical-note"><summary><span>索引処理の範囲を詳しく読む</span><i aria-hidden="true"></i></summary><div><p>全体からランダムに選ぶ初回には、候補ファイルの名前を列挙する必要があります。全画像のデコードやハッシュ計算を不要にする設計と、名前の列挙自体を不要にすることは区別しています。</p><p>画像全体の容量削減率や、全ライブラリを圧縮する時間は、この索引試験から算出していません。</p></div></details>
+          </article>
+
+          <article class="case-section improvement" id="windows" aria-labelledby="windows-title">
+            <div class="case-label">改善事例：実際の操作</div><h2 id="windows-title">Windowsで「選べる・見える」を確かめる。</h2>
+            <p class="improvement-lead">自動HTTPテストと、ブラウザーで実際に操作・表示できることを分けて確認しました。</p>
+            <h3 class="subheading">起きていた問題</h3><p>V3 RC21の開発では、サンプル用のフォルダ選択が動かない問題と、Windowsのパスやタイトル階層に関係する表紙プレビューの問題が記録されています。</p>
+            <h3 class="subheading">AIを活用した分析・修正</h3><p>フォルダ選択のスクリプト配置、プレビュー用URLの区切り、タイトルごとの画像の参照を見直しました。読込中・エラー・再試行の表示も整えています。</p>
+            <h3 class="subheading">本人が行った操作確認</h3><p>RC21の受入記録には、Chromeでのライブラリ・原本フォルダの選択と、表紙切り抜きプレビューについて、本人によるPASS報告があります。</p>
+            <div class="check-record"><h3>本人の受入記録にある項目</h3><dl><div><dt>Windows / Chrome</dt><dd>ライブラリ・原本フォルダの選択、表紙切り抜きプレビューを確認。</dd></div><div><dt>iPhone / SideBooks</dt><dd>2冊の開封・表紙・ページ順・向き等を確認。</dd></div><div><dt>記録の位置づけ</dt><dd>本人の操作・視認による報告。録画や第三者による再現試験とは区別。</dd></div></dl></div>
+            <div class="takeaway"><h3>この事例で伝えたいこと</h3><p>実際に使う環境で、選択操作と表示を確認したことです。コード側の試験結果と、人が確認した操作・見え方を分けて記録しています。</p></div>
+            <details class="technical-note"><summary><span>技術的な原因と修正内容を読む</span><i aria-hidden="true"></i></summary><div><ul><li>Djangoテンプレートの描画対象ブロック外にあったスクリプトを、対象ブロック内へ配置。</li><li>Windowsのフォルダ選択ダイアログを追加し、選択とライブラリの確定を分離。</li><li>選択範囲が現在の原本フォルダ内かを確認。</li><li>プレビューURLの区切りを正規化し、タイトルごとの画像を先に解決。</li><li>読込中・エラー・再試行の表示を追加。</li></ul><p>これらの原因分析・実装は、AIを活用した開発側の対応として紹介しています。</p></div></details>
+          </article>
+
+          <section class="case-section safety-section" aria-labelledby="safety-title"><p class="eyebrow">DATA HANDLING</p><h2 id="safety-title">入力が変わった場合の扱いも、仕様に含める。</h2><p>処理中に画像の変更・追加・削除・改名等が見つかった場合は、その画像を含むタイトル全体を次回処理へ回す方針です。</p><p>影響範囲と旧出力・DBの保全、復旧状態を確認できる場合だけスキップし、安全に続けられると確認できない異常は全体停止としています。</p><p class="record-note">故障を模擬する検証やWindowsでの検証記録があります。実USB切断や実ディスク容量不足など、すべての異常を実測したという意味ではありません。</p></section>
+
+          <section class="case-section" id="validation" aria-labelledby="validation-title">
+            <p class="eyebrow">VALIDATION</p><h2 id="validation-title">どの条件で、何を確認したか。</h2><p>バージョン・環境・データが異なる結果を分けて示します。以下は当時の記録に基づくもので、本ページの制作に伴うアプリの再試験結果ではありません。</p>
+            <div class="record-table-wrap"><table class="record-table"><caption>主な検証と、紹介できる範囲</caption><thead><tr><th scope="col">対象・条件</th><th scope="col">記録されていること</th></tr></thead><tbody><tr><th scope="row">RC21・実JPEG<br>16枚 / 2タイトル</th><td>CPU/GPU出力のバイト一致、選択原本のSHA-256不変。限定したサンプルでの確認。</td></tr><tr><th scope="row">RC21・索引<br>合成30万候補 / 1,000タイトル</th><td>0バイトの合成ファイルで、メタデータの索引・中断再開を確認。実画像の圧縮試験とは区別。</td></tr><tr><th scope="row">RC21・Chrome / SideBooks</th><td>本人が操作・表示・閲覧を確認した受入記録。独立した再現試験としては扱わない。</td></tr><tr><th scope="row">v3.0.0・固定した配布物</th><td>既知制約を残した最終判定。回帰記録は400 PASS / 0 FAIL / 1 SKIP。SKIPはPASSに含めない。</td></tr></tbody></table></div>
+            <details class="technical-note"><summary><span>処理速度の測定条件と、残る制約を読む</span><i aria-hidden="true"></i></summary><div><p>2026年11月8日のRC21 R2実画像検証では、実JPEG16枚・2タイトルで、CPU中央値2.17262秒、GPU中央値1.89160秒、比率1.14856倍という記録があります。</p><p>特定環境・設定・サンプルでの結果です。全ライブラリや全設定での処理速度・品質を保証する数値としては使いません。</p><p>v3.0.0正式配布物のWindows全面再実行、実USB切断・実ディスク容量不足等には残存制約があります。</p></div></details>
+            <details class="technical-note"><summary><span>紹介の根拠にした記録を読む</span><i aria-hidden="true"></i></summary><div><ul><li>V3要求仕様 REV3：利用者回答、比較範囲、索引作成、比較数上限。</li><li>RC21の開発・受入記録：Windows UIの修正、本人のChrome・SideBooks受入、残る確認項目。</li><li>v3.0.0の最終判定・同梱開発履歴：実画像、索引、配布物、既知制約。</li></ul><p>本開発内の工程を分けたレビュー・検証を参照しています。外部機関の第三者認証として紹介するものではありません。</p></div></details>
+          </section>
+
+          <section class="case-section next-section" id="next" aria-labelledby="next-title"><p class="eyebrow">NEXT STEPS</p><h2 id="next-title">使いながら、説明と確認も改善する。</h2><p>現在も自分で使い、次の改善点を探しています。制作で得た知見を記録し、開発指示や確認項目へつなげています。</p><ul class="next-list"><li><strong>公開用の画面・デモ</strong><span>自作・利用条件を確認したダミー画像を使い、実際の操作と出力を見せる材料を追加する。</span></li><li><strong>条件を揃えた効果の測定</strong><span>容量削減率や操作時間は、測定したサンプルと条件を添えて紹介する。全体の効果は未測定。</span></li><li><strong>本人の判断の説明</strong><span>記録に残る仕様選択に加え、選択理由やレビューで見た具体例を整理し、説明を補う。</span></li></ul><p class="record-note">本ページは、制作・検証記録に基づいています。実際の画面や操作動画は、公開用素材を整えた後に追加する予定です。</p></section>
+          <div class="return-panel"><p>ほかの作品や経歴も、概要ページにまとめています。</p><a class="button" href="../index.html#image">作品の概要へ戻る</a></div>
+        </div>
+      </div>
+    </main>
+    <footer class="page-footer"><a href="../index.html">ポートフォリオの概要</a><p>みそぎ · 作品詳細 · 更新 2026年12月1日</p><a href="#top">先頭へ戻る</a></footer>
+  </div>
+</body>
+</html>
